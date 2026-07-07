@@ -3,8 +3,16 @@ import { useFrame } from "@react-three/fiber";
 import { Float, Text } from "@react-three/drei";
 import * as THREE from "three";
 import { CosmicDust, StarCluster, OrbitalRing } from "./SpaceElements";
+import { useResponsiveScale } from "@/hooks/use-responsive-scale";
 
 const SECTION_Z = -120;
+
+// How far the card is offset from the node along X.
+// Must clear the node's glow halo radius (0.35) plus half the
+// card width (2.25) so the card never overlaps the node/year text.
+const CARD_OFFSET_X = 3.2;
+const CARD_WIDTH = 4.5;
+const CARD_HEIGHT = 2.2;
 
 interface TimelineNodeProps {
   position: [number, number, number];
@@ -38,36 +46,43 @@ function TimelineNode({ position, title, subtitle, year, description, highlights
         <meshBasicMaterial color={color} transparent opacity={0.08} />
       </mesh>
 
-      {/* Content card */}
-      <group position={[1, 0, 0]}>
+      {/* Year label — sits to the left of the node, clear of the halo */}
+      <Text position={[-0.6, 0, 0]} fontSize={0.18} color={color} anchorX="right">
+        {year}
+      </Text>
+
+      {/* Short connector line from node to card */}
+      <mesh position={[(CARD_OFFSET_X - CARD_WIDTH / 2) / 2, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.006, 0.006, CARD_OFFSET_X - CARD_WIDTH / 2 - 0.35, 8]} />
+        <meshBasicMaterial color={color} transparent opacity={0.35} />
+      </mesh>
+
+      {/* Content card — offset far enough right that it never overlaps the node */}
+      <group position={[CARD_OFFSET_X, 0, 0]}>
         <mesh>
-          <planeGeometry args={[4.5, 2.2]} />
+          <planeGeometry args={[CARD_WIDTH, CARD_HEIGHT]} />
           <meshPhysicalMaterial color="#0a0e1a" transparent opacity={0.7} />
         </mesh>
         <mesh position={[0, 0, -0.01]}>
-          <planeGeometry args={[4.6, 2.3]} />
+          <planeGeometry args={[CARD_WIDTH + 0.1, CARD_HEIGHT + 0.1]} />
           <meshBasicMaterial color={color} transparent opacity={0.06} />
         </mesh>
 
-        <Text position={[-1.5, 0.7, 0.01]} fontSize={0.22} color="#e2e8f0" anchorX="left">
+        <Text position={[-1.9, 0.7, 0.01]} fontSize={0.22} color="#e2e8f0" anchorX="left">
           {title}
         </Text>
-        <Text position={[-1.5, 0.4, 0.01]} fontSize={0.15} color={color} anchorX="left">
+        <Text position={[-1.9, 0.4, 0.01]} fontSize={0.15} color={color} anchorX="left">
           {subtitle}
         </Text>
-        <Text position={[-1.5, 0.1, 0.01]} fontSize={0.1} color="#64748b" anchorX="left" maxWidth={4}>
+        <Text position={[-1.9, 0.1, 0.01]} fontSize={0.1} color="#64748b" anchorX="left" maxWidth={CARD_WIDTH - 0.5}>
           {description}
         </Text>
         {highlights.map((h, i) => (
-          <Text key={i} position={[-1.5, -0.2 - i * 0.22, 0.01]} fontSize={0.09} color="#94a3b8" anchorX="left" maxWidth={4}>
+          <Text key={i} position={[-1.9, -0.2 - i * 0.22, 0.01]} fontSize={0.09} color="#94a3b8" anchorX="left" maxWidth={CARD_WIDTH - 0.5}>
             ◆ {h}
           </Text>
         ))}
       </group>
-
-      <Text position={[-0.5, 0, 0]} fontSize={0.18} color={color} anchorX="right">
-        {year}
-      </Text>
     </group>
   );
 }
@@ -104,8 +119,10 @@ const timeline = [
 ];
 
 export default function ExperienceSection() {
+  const { scale } = useResponsiveScale();
   return (
     <group position={[0, 0, SECTION_Z]}>
+      <group scale={scale}>
       <pointLight position={[0, 3, 3]} intensity={3} color="#00d4ff" distance={20} />
       <pointLight position={[-3, -1, 0]} intensity={2} color="#7c3aed" distance={15} />
 
@@ -141,6 +158,7 @@ export default function ExperienceSection() {
       <OrbitalRing position={[6, 2, -3]} radius={2} count={40} color="#4a7a9a" tilt={0.5} opacity={0.06} />
       <CosmicDust position={[-6, -2, -2]} color="#5a3a7a" count={40} radius={1.5} opacity={0.05} />
       <StarCluster position={[5, -2, -4]} count={30} spread={1.2} color="#88aacc" opacity={0.1} />
+      </group>
     </group>
   );
 }

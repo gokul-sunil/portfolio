@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { CosmicDust, StarCluster } from "./SpaceElements";
+import { useResponsiveScale } from "@/hooks/use-responsive-scale";
 
 const SECTION_Z = -30;
 
@@ -37,8 +38,10 @@ function FloatingPanel({ position, width = 4, height = 2.5, children }: {
 }
 
 export default function AboutSection() {
+  const { scale } = useResponsiveScale();
   return (
     <group position={[0, 0, SECTION_Z]}>
+      <group scale={scale}>
       <pointLight position={[0, 3, 2]} intensity={3} color="#00d4ff" distance={20} />
       <pointLight position={[-4, -1, 0]} intensity={2} color="#7c3aed" distance={15} />
 
@@ -113,6 +116,7 @@ export default function AboutSection() {
       {/* Subtle space atmosphere */}
       <CosmicDust position={[-7, 3, -2]} color="#5a3a7a" count={60} radius={2} opacity={0.06} />
       <StarCluster position={[7, 2, -3]} count={40} spread={1.5} color="#88aacc" opacity={0.12} />
+      </group>
     </group>
   );
 }

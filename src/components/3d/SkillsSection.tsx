@@ -3,6 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import { Float, Text } from "@react-three/drei";
 import * as THREE from "three";
 import { CosmicDust, OrbitalRing } from "./SpaceElements";
+import { useResponsiveScale } from "@/hooks/use-responsive-scale";
 
 const SECTION_Z = -60;
 
@@ -123,8 +124,10 @@ const skillCategories = [
 ];
 
 export default function SkillsSection() {
+  const { scale } = useResponsiveScale();
   return (
     <group position={[0, 0, SECTION_Z]}>
+      <group scale={scale}>
       <pointLight position={[0, 4, 3]} intensity={3} color="#00d4ff" distance={25} />
       <pointLight position={[-4, -1, -2]} intensity={2} color="#7c3aed" distance={18} />
       <pointLight position={[4, 2, -1]} intensity={1.5} color="#00d4ff" distance={15} />
@@ -153,6 +156,7 @@ export default function SkillsSection() {
       <OrbitalRing position={[0, -3, -1]} radius={6} count={50} color="#4a7a9a" tilt={0.4} opacity={0.06} />
       <CosmicDust position={[-6, -2, -3]} color="#4a8aaa" count={40} radius={1.5} opacity={0.05} />
       <CosmicDust position={[6, 3, -2]} color="#5a3a7a" count={35} radius={1.2} opacity={0.05} />
+      </group>
     </group>
   );
 }

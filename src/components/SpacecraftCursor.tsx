@@ -21,7 +21,11 @@ export default function SpacecraftCursor() {
   const rafRef = useRef<number>();
 
   // Portals need a real DOM node, which only exists client-side.
+  // Skip entirely on touch devices — the custom cursor is desktop-only.
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const coarse = window.matchMedia?.("(pointer: coarse)").matches;
+    if (coarse) return;
     setMounted(true);
   }, []);
 

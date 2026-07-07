@@ -35,6 +35,8 @@ export default function CameraController({ onSectionChange, scrollToSection }: C
     const cooldown = 600;
 
     const handleWheel = (e: WheelEvent) => {
+      // If a modal is open, let it scroll normally and don't advance sections.
+      if (document.body.dataset.modalOpen === "true") return;
       e.preventDefault();
       const now = Date.now();
       if (now - lastScroll < cooldown) return;
@@ -54,9 +56,11 @@ export default function CameraController({ onSectionChange, scrollToSection }: C
 
     let touchStartY = 0;
     const handleTouchStart = (e: TouchEvent) => {
+      if (document.body.dataset.modalOpen === "true") { touchStartY = 0; return; }
       touchStartY = e.touches[0].clientY;
     };
     const handleTouchEnd = (e: TouchEvent) => {
+      if (document.body.dataset.modalOpen === "true") return;
       const diff = touchStartY - e.changedTouches[0].clientY;
       const now = Date.now();
       if (now - lastScroll < cooldown) return;
