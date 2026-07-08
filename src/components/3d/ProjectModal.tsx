@@ -26,17 +26,33 @@ export default function ProjectModal({ currentSection }: ProjectModalProps) {
     if (currentSection !== 3) setSelectedIndex(null);
   }, [currentSection]);
 
+  // Flag the body so the CameraController's wheel/touch handlers skip
+  // section navigation while the modal is open, allowing the modal's
+  // internal scroll to work normally.
+  useEffect(() => {
+    const isOpen = selectedIndex !== null && currentSection === 3;
+    if (isOpen) {
+      document.body.dataset.modalOpen = "true";
+    } else {
+      delete document.body.dataset.modalOpen;
+    }
+    return () => {
+      delete document.body.dataset.modalOpen;
+    };
+  }, [selectedIndex, currentSection]);
+
   if (selectedIndex === null || currentSection !== 3) return null;
   const active = projects[selectedIndex];
 
+
   return (
     <div
-      className="fixed inset-0 flex items-center justify-center p-4"
+      className="fixed inset-0 flex items-center justify-center p-2 sm:p-4"
       style={{ background: "hsl(220 30% 4% / 0.75)", backdropFilter: "blur(4px)", zIndex: 10000 }}
       onClick={() => setSelectedIndex(null)}
     >
       <div
-        className="glass-surface rounded-2xl p-6 md:p-8 w-full max-w-4xl max-h-[85vh] overflow-y-auto"
+        className="glass-surface rounded-2xl p-4 sm:p-6 md:p-8 w-full max-w-4xl max-h-[90vh] sm:max-h-[85vh] overflow-y-auto"
         style={{
           border: "1px solid hsl(190 100% 50% / 0.3)",
           boxShadow: "0 0 60px hsl(190 100% 50% / 0.15)",

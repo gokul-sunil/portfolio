@@ -38,7 +38,7 @@ export function CosmicDust({ position, color, count = 200, radius = 4, opacity =
   return (
     <points ref={ref} position={position}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
         size={0.04}
@@ -133,7 +133,7 @@ export function StarCluster({ position, count = 100, spread = 3, color = "#fffff
   return (
     <points ref={ref} position={position} rotation={[0.5, 0.3, 0]}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
         size={0.025}
@@ -227,7 +227,7 @@ export function OrbitalRing({ position, radius = 3, count = 80, color = "#ffffff
   return (
     <points ref={ref} position={position} rotation={[tilt, 0, 0.1]}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
       <pointsMaterial
         size={0.02}

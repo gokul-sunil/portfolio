@@ -4,6 +4,7 @@ import { Float, Text } from "@react-three/drei";
 import * as THREE from "three";
 import { CosmicDust, StarCluster } from "./SpaceElements";
 import { projects } from "./ProjectData";
+import { useResponsiveScale } from "@/hooks/use-responsive-scale";
 
 const SECTION_Z = -90;
 
@@ -86,8 +87,10 @@ interface ProjectsSectionProps {
 // modal. Keeping the modal entirely outside <Canvas> avoids that boundary
 // altogether — no portal needed there at all.
 export default function ProjectsSection({ currentSection }: ProjectsSectionProps) {
+  const { scale } = useResponsiveScale();
   return (
     <group position={[0, 0, SECTION_Z]}>
+      <group scale={scale}>
       <pointLight position={[0, 4, 2]} intensity={3} color="#00d4ff" distance={25} />
       <pointLight position={[5, -2, -2]} intensity={2} color="#7c3aed" distance={20} />
       <pointLight position={[-5, 2, -3]} intensity={1.5} color="#00d4ff" distance={15} />
@@ -121,6 +124,7 @@ export default function ProjectsSection({ currentSection }: ProjectsSectionProps
       {/* Subtle space atmosphere */}
       <CosmicDust position={[-6, -1, -3]} color="#5a3a7a" count={50} radius={2} opacity={0.05} />
       <StarCluster position={[6, 3, -4]} count={35} spread={1.5} color="#88bbdd" opacity={0.1} />
+      </group>
     </group>
   );
 }

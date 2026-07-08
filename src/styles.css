@@ -1,0 +1,146 @@
+@import "@fontsource/space-grotesk/300.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Portfolio design system — HSL tokens so utilities like `bg-primary`
+ * and inline `hsl(var(--primary) / 0.5)` calls both work.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono-alt: "JetBrains Mono", monospace;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-ring-offset-background: hsl(var(--background));
+}
+
+:root {
+  --background: 220 20% 4%;
+  --foreground: 210 20% 92%;
+
+  --card: 220 18% 8%;
+  --card-foreground: 210 20% 92%;
+
+  --popover: 220 18% 8%;
+  --popover-foreground: 210 20% 92%;
+
+  --primary: 190 100% 50%;
+  --primary-foreground: 220 20% 4%;
+
+  --secondary: 260 80% 60%;
+  --secondary-foreground: 210 20% 92%;
+
+  --muted: 220 15% 12%;
+  --muted-foreground: 220 10% 50%;
+
+  --accent: 190 80% 40%;
+  --accent-foreground: 210 20% 92%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 220 15% 16%;
+  --input: 220 15% 16%;
+  --ring: 190 100% 50%;
+
+  --radius: 0.75rem;
+
+  --glow-primary: 190 100% 50%;
+  --glow-secondary: 260 80% 60%;
+  --surface-glass: 220 20% 8%;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Prevent iOS auto-inflation of text so mobile stays readable & consistent */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Custom cursor only on fine-pointer devices — touch keeps native cursor */
+  @media (pointer: fine) {
+    * {
+      cursor: none !important;
+    }
+  }
+}
+
+@utility text-glow {
+  text-shadow:
+    0 0 20px hsl(var(--glow-primary) / 0.5),
+    0 0 40px hsl(var(--glow-primary) / 0.2);
+}
+
+@utility text-glow-secondary {
+  text-shadow:
+    0 0 20px hsl(var(--glow-secondary) / 0.5),
+    0 0 40px hsl(var(--glow-secondary) / 0.2);
+}
+
+@utility glass-surface {
+  background: hsl(var(--surface-glass) / 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+@utility neon-border {
+  box-shadow:
+    0 0 10px hsl(var(--glow-primary) / 0.3),
+    inset 0 0 10px hsl(var(--glow-primary) / 0.1);
+  border: 1px solid hsl(var(--glow-primary) / 0.3);
+}
+
+@utility depth-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+}

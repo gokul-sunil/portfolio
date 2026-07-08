@@ -18,13 +18,26 @@ interface SceneProps {
 }
 
 export default function Scene({ onSectionChange, scrollToSection, currentSection }: SceneProps) {
+  // Sharper on retina (readable 3D text on phones) but capped for perf.
+  const dpr: [number, number] = [1, Math.min(2, typeof window !== "undefined" ? window.devicePixelRatio : 1.5)];
+  // Lighter particle load on mobile — half the fill-rate cost, still atmospheric.
+  const isSmall =
+    typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
+  const particleCount = isSmall ? 800 : 2000;
+
   return (
     <Canvas
       className="!fixed inset-0"
       style={{ touchAction: "none" }}
       camera={{ position: [0, 0, 8], fov: 60, near: 0.1, far: 250 }}
-      gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.2 }}
-      dpr={[1, 1.5]}
+      gl={{
+        antialias: true,
+        toneMapping: THREE.ACESFilmicToneMapping,
+        toneMappingExposure: 1.2,
+        powerPreference: "high-performance",
+      }}
+      dpr={dpr}
+      performance={{ min: 0.5 }}
       eventSource={typeof document !== "undefined" ? document.getElementById("root")! : undefined}
     >
       <Suspense fallback={null}>
@@ -34,7 +47,7 @@ export default function Scene({ onSectionChange, scrollToSection, currentSection
         <color attach="background" args={["#030610"]} />
 
         <CameraController onSectionChange={onSectionChange} scrollToSection={scrollToSection} />
-        <Particles count={2000} />
+        <Particles count={particleCount} />
         <DepthEnvironment />
 
         <HeroSection />

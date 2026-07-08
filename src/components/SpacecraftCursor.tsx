@@ -18,10 +18,14 @@ export default function SpacecraftCursor() {
   const latestPos = useRef({ x: -100, y: -100 });
   const lastTrailPos = useRef({ x: -100, y: -100 });
   const idRef = useRef(0);
-  const rafRef = useRef<number>();
+  const rafRef = useRef<number | undefined>(undefined);
 
   // Portals need a real DOM node, which only exists client-side.
+  // Skip entirely on touch devices — the custom cursor is desktop-only.
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const coarse = window.matchMedia?.("(pointer: coarse)").matches;
+    if (coarse) return;
     setMounted(true);
   }, []);
 
